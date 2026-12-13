@@ -1,0 +1,352 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;STOP PRODUCTION DELAYS BEFORE THEY COST YOU&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --navy: #102a43;
+            --blue: #1685b8;
+            --green: #20a66a;
+            --white: #ffffff;
+            --light-grey: #f5f7fa;
+            --grey: #6b7c93;
+            --dark: #0a1d2e;
+            --orange: #f0883e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--light-grey); color: var(--navy); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        /* HERO */
+        .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 100%); color: var(--white); padding: 80px 0 60px; text-align: center; }
+        .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; margin-bottom: 20px; letter-spacing: -0.5px; }
+        .hero h1 span { color: var(--blue); }
+        .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 30px; opacity: 0.9; }
+        .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s ease; }
+        .btn-primary { background: var(--blue); color: var(--white); }
+        .btn-primary:hover { background: #13709a; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(22,133,184,0.4); }
+        .btn-green { background: var(--green); color: var(--white); }
+        .btn-green:hover { background: #188a55; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(32,166,106,0.4); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--navy); }
+        .btn-print { background: var(--navy); color: var(--white); }
+        .btn-print:hover { background: var(--dark); }
+        /* PAIN POINTS */
+        .pain-points { padding: 60px 0; background: var(--white); }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 10px; color: var(--navy); }
+        .section-subtitle { text-align: center; color: var(--grey); margin-bottom: 40px; font-size: 1.1rem; }
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .pain-card { background: var(--light-grey); border-radius: 12px; padding: 30px; text-align: center; border-top: 4px solid var(--blue); transition: transform 0.3s; }
+        .pain-card:hover { transform: translateY(-5px); }
+        .pain-card:nth-child(2) { border-color: var(--orange); }
+        .pain-card:nth-child(3) { border-color: #c0392b; }
+        .pain-card:nth-child(4) { border-color: #8e44ad; }
+        .pain-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .pain-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+        .pain-card p { color: var(--grey); font-size: 0.95rem; }
+        /* CHECKLIST */
+        .checklist-section { padding: 60px 0; }
+        .checklist-group { background: var(--white); border-radius: 12px; padding: 30px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .checklist-group h3 { color: var(--blue); font-size: 1.2rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .checklist-group h3 .group-icon { font-size: 1.4rem; }
+        .checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .checklist-item:last-child { border-bottom: none; }
+        .checklist-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; cursor: pointer; accent-color: var(--green); }
+        .checklist-item label { cursor: pointer; font-size: 1rem; flex: 1; }
+        .checklist-item.checked label { text-decoration: line-through; opacity: 0.6; }
+        /* GAP RISK */
+        .risk-band { background: var(--white); border-radius: 12px; padding: 30px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+        .risk-display { font-size: 2.5rem; font-weight: 800; margin: 10px 0; }
+        .risk-label { font-size: 1.2rem; font-weight: 600; }
+        .risk-low { color: var(--green); }
+        .risk-moderate { color: var(--orange); }
+        .risk-high { color: #e67e22; }
+        .risk-critical { color: #c0392b; }
+        .risk-bar { width: 100%; height: 20px; background: #e0e6ed; border-radius: 10px; overflow: hidden; margin: 15px 0; }
+        .risk-fill { height: 100%; border-radius: 10px; transition: width 0.5s ease, background 0.5s ease; }
+        /* AI OPPORTUNITIES */
+        .ai-section { padding: 60px 0; background: var(--white); }
+        .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .ai-card { background: var(--light-grey); border-radius: 12px; padding: 24px; text-align: center; }
+        .ai-card .ai-icon { font-size: 2rem; margin-bottom: 12px; }
+        .ai-card h4 { color: var(--navy); margin-bottom: 8px; }
+        .ai-card p { color: var(--grey); font-size: 0.9rem; }
+        /* CTA */
+        .cta-section { padding: 60px 0; background: linear-gradient(135deg, var(--navy) 0%, #0d2137 100%); color: var(--white); text-align: center; }
+        .cta-section h2 { font-size: 2rem; margin-bottom: 15px; }
+        .cta-section p { opacity: 0.9; margin-bottom: 30px; font-size: 1.1rem; }
+        /* DISCLAIMER */
+        .disclaimer { padding: 30px 0; text-align: center; background: var(--light-grey); color: var(--grey); font-size: 0.9rem; }
+        .disclaimer strong { color: var(--navy); }
+        /* FOOTER */
+        footer { background: var(--dark); color: rgba(255,255,255,0.6); text-align: center; padding: 20px 0; font-size: 0.85rem; }
+        /* PRINT */
+        @media print {
+            .hero, .cta-section, .btn-print, .pain-points { display: none; }
+            .checklist-section { padding: 20px 0; }
+            .checklist-group { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            .risk-band { box-shadow: none; border: 1px solid #ddd; }
+            body { background: white; }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 50px 0 40px; }
+            .pain-grid { grid-template-columns: 1fr; }
+            .ai-grid { grid-template-columns: 1fr 1fr; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- HERO --&gt;
+    &lt;section class="hero"&gt;
+        &lt;div class="container"&gt;
+            &lt;h1&gt;&lt;span&gt;STOP PRODUCTION DELAYS&lt;/span&gt;&lt;br&gt;BEFORE THEY COST YOU&lt;/h1&gt;
+            &lt;p&gt;Manufacturing delays cost the average plant $250K–$500K per incident. Use our free 15-point checklist to identify your biggest gaps and build a bulletproof production system.&lt;/p&gt;
+            &lt;a href="#checklist" class="btn btn-primary"&gt;Take the Free Checklist Now&lt;/a&gt;
+            &lt;br&gt;&lt;br&gt;
+            &lt;a href="#ai-section" class="btn btn-outline"&gt;See AI Opportunities&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- PAIN POINTS --&gt;
+    &lt;section class="pain-points"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2 class="section-title"&gt;The 4 Hidden Costs of Production Delays&lt;/h2&gt;
+            &lt;p class="section-subtitle"&gt;If any of these sound familiar, this checklist is for you&lt;/p&gt;
+            &lt;div class="pain-grid"&gt;
+                &lt;div class="pain-card"&gt;
+                    &lt;div class="pain-icon"&gt;📦&lt;/div&gt;
+                    &lt;h3&gt;Material Shortages&lt;/h3&gt;
+                    &lt;p&gt;Running out of key materials halts production lines instantly. Reactive ordering leads to rush fees and supplier markups.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="pain-card"&gt;
+                    &lt;div class="pain-icon"&gt;⚙️&lt;/div&gt;
+                    &lt;h3&gt;Machine Breakdowns&lt;/h3&gt;
+                    &lt;p&gt;Unplanned downtime costs 5–10x more than preventive maintenance. Most plants still run machines to failure.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="pain-card"&gt;
+                    &lt;div class="pain-icon"&gt;📊&lt;/div&gt;
+                    &lt;h3&gt;Poor Production Visibility&lt;/h3&gt;
+                    &lt;p&gt;Without real-time tracking, you don't know what's delayed until the customer calls. Every hour blind is an hour unproductive.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="pain-card"&gt;
+                    &lt;div class="pain-icon"&gt;📢&lt;/div&gt;
+                    &lt;h3&gt;Missed Communication&lt;/h3&gt;
+                    &lt;p&gt;Shift handoffs, missing priorities, and siloed teams create gaps where delays thrive and blame gets passed around.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- CHECKLIST --&gt;
+    &lt;section class="checklist-section" id="checklist"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2 class="section-title"&gt;The 15-Point Production Delay Prevention Checklist&lt;/h2&gt;
+            &lt;p class="section-subtitle"&gt;Check off what you're already doing — then see where your gaps are&lt;/p&gt;
+
+            &lt;div class="checklist-group"&gt;
+                &lt;h3&gt;&lt;span class="group-icon"&gt;📋&lt;/span&gt; Raw Material &amp; Inventory&lt;/h3&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c1" onchange="updateRisk()"&gt;
+                    &lt;label for="c1"&gt;Stock levels are checked regularly (at least daily)&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c2" onchange="updateRisk()"&gt;
+                    &lt;label for="c2"&gt;Minimum-stock alerts are set up and monitored&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c3" onchange="updateRisk()"&gt;
+                    &lt;label for="c3"&gt;Purchase orders are placed before stock-outs occur&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="checklist-group"&gt;
+                &lt;h3&gt;&lt;span class="group-icon"&gt;📅&lt;/span&gt; Production Planning &amp; Scheduling&lt;/h3&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c4" onchange="updateRisk()"&gt;
+                    &lt;label for="c4"&gt;A production schedule exists for every order&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c5" onchange="updateRisk()"&gt;
+                    &lt;label for="c5"&gt;Pending and delayed jobs are reviewed daily&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c6" onchange="updateRisk()"&gt;
+                    &lt;label for="c6"&gt;Responsibilities for each job are assigned and documented&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="checklist-group"&gt;
+                &lt;h3&gt;&lt;span class="group-icon"&gt;🔧&lt;/span&gt; Machinery &amp; Maintenance&lt;/h3&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c7" onchange="updateRisk()"&gt;
+                    &lt;label for="c7"&gt;Preventive maintenance schedules are documented&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c8" onchange="updateRisk()"&gt;
+                    &lt;label for="c8"&gt;Equipment breakdowns are recorded and analyzed&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c9" onchange="updateRisk()"&gt;
+                    &lt;label for="c9"&gt;Maintenance reminders are communicated to the team&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="checklist-group"&gt;
+                &lt;h3&gt;&lt;span class="group-icon"&gt;👥&lt;/span&gt; Workforce &amp; Communication&lt;/h3&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c10" onchange="updateRisk()"&gt;
+                    &lt;label for="c10"&gt;Daily priorities are shared with all shifts&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c11" onchange="updateRisk()"&gt;
+                    &lt;label for="c11"&gt;Staff shortages are communicated and planned for&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c12" onchange="updateRisk()"&gt;
+                    &lt;label for="c12"&gt;Bottlenecks are identifiable before they escalate&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="checklist-group"&gt;
+                &lt;h3&gt;&lt;span class="group-icon"&gt;🚚&lt;/span&gt; Order Tracking &amp; Customer Communication&lt;/h3&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c13" onchange="updateRisk()"&gt;
+                    &lt;label for="c13"&gt;Orders are tracked from start through delivery&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c14" onchange="updateRisk()"&gt;
+                    &lt;label for="c14"&gt;Delays are identified and communicated to customers early&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="checklist-item"&gt;
+                    &lt;input type="checkbox" id="c15" onchange="updateRisk()"&gt;
+                    &lt;label for="c15"&gt;Customer enquiries and follow-ups are tracked&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- RISK DISPLAY --&gt;
+            &lt;div class="risk-band"&gt;
+                &lt;h3&gt;Your Production Readiness Score&lt;/h3&gt;
+                &lt;div class="risk-bar"&gt;
+                    &lt;div class="risk-fill" id="riskFill" style="width: 0%; background: var(--green);"&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="risk-display" id="riskNumber"&gt;0&lt;/div&gt;
+                &lt;div class="risk-label" id="riskLabel"&gt;of 15 items unchecked&lt;/div&gt;
+                &lt;p style="margin-top:10px; color: var(--grey);" id="riskDesc"&gt;Check items above to see your gap assessment.&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div style="text-align: center; margin: 30px 0;"&gt;
+                &lt;button class="btn btn-print" onclick="window.print()"&gt;🖨️ Print This Checklist&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- AI OPPORTUNITIES --&gt;
+    &lt;section class="ai-section" id="ai-section"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2 class="section-title"&gt;AI Automation Opportunities&lt;/h2&gt;
+            &lt;p class="section-subtitle"&gt;How AI can close the gaps your checklist revealed&lt;/p&gt;
+            &lt;div class="ai-grid"&gt;
+                &lt;div class="ai-card"&gt;
+                    &lt;div class="ai-icon"&gt;🔔&lt;/div&gt;
+                    &lt;h4&gt;Smart Inventory Alerts&lt;/h4&gt;
+                    &lt;p&gt;AI monitors inventory levels 24/7 and auto-generates POs when thresholds are hit — no human needed.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="ai-card"&gt;
+                    &lt;div class="ai-icon"&gt;📈&lt;/div&gt;
+                    &lt;h4&gt;Production Status Reports&lt;/h4&gt;
+                    &lt;p&gt;Automated daily reports show exactly where every order stands, flagged by risk level.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="ai-card"&gt;
+                    &lt;div class="ai-icon"&gt;⏰&lt;/div&gt;
+                    &lt;h4&gt;Maintenance Reminders&lt;/h4&gt;
+                    &lt;p&gt;AI predicts maintenance needs from usage data and schedules work orders automatically.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="ai-card"&gt;
+                    &lt;div class="ai-icon"&gt;📦&lt;/div&gt;
+                    &lt;h4&gt;Order Tracking&lt;/h4&gt;
+                    &lt;p&gt;End-to-end order visibility with automatic delay detection and customer notifications.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="ai-card"&gt;
+                    &lt;div class="ai-icon"&gt;🤝&lt;/div&gt;
+                    &lt;h4&gt;Supplier Follow-Ups&lt;/h4&gt;
+                    &lt;p&gt;AI tracks supplier lead times, sends reminders, and escalates at-risk orders to procurement.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- CTA --&gt;
+    &lt;section class="cta-section"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2&gt;Ready to Stop Production Delays for Good?&lt;/h2&gt;
+            &lt;p&gt;Book a complimentary 20-minute workflow discussion. We'll review your biggest gaps and map out a clear AI automation plan — no sales pressure.&lt;/p&gt;
+            &lt;a href="mailto:contact@example.com?subject=Workflow%20Discussion%20Request" class="btn btn-green"&gt;Book Your Free 20-Min Discussion&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- DISCLAIMER --&lt;/div&gt;
+    &lt;section class="disclaimer"&gt;
+        &lt;div class="container"&gt;
+            &lt;p&gt;&lt;strong&gt;Disclaimer:&lt;/strong&gt; This is a simple self-assessment checklist and does not constitute professional manufacturing advice. 
+            While AI and automation can dramatically reduce production delays, they cannot eliminate every delay — 
+            unforeseen events, supply chain disruptions, and human factors will always play a role. 
+            Use this tool as a starting point for identifying improvement opportunities.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;footer&gt;
+        &lt;div class="container"&gt;
+            &lt;p&gt;© 2024 Production Delay Prevention. All rights reserved. Built for manufacturing excellence.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;script&gt;
+        function updateRisk() {
+            var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            var unchecked = 0;
+            var items = document.querySelectorAll('.checklist-item');
+            checkboxes.forEach(function(cb, i) {
+                if (cb.checked) {
+                    items[i].classList.add('checked');
+                } else {
+                    unchecked++;
+                    items[i].classList.remove('checked');
+                }
+            });
+            var total = checkboxes.length;
+            var pct = ((total - unchecked) / total) * 100;
+            var fill = document.getElementById('riskFill');
+            var num = document.getElementById('riskNumber');
+            var label = document.getElementById('riskLabel');
+            var desc = document.getElementById('riskDesc');
+            fill.style.width = pct + '%';
+            num.textContent = unchecked;
+            label.textContent = 'of ' + total + ' items unchecked';
+            fill.className = 'risk-fill';
+ if (unchecked &lt;= 2) {
+                fill.style.background = 'var(--green)';
+                num.className = 'risk-display risk-low';
+                label.className = 'risk-label risk-low';
+                desc.textContent = '🟢 LOW RISK: Your production processes are well managed. Focus on continuous improvement.';
+ } else if (unchecked &lt;= 5) {
+                fill.style.background = 'var(--blue)';
+                num.className = 'risk-display risk-moderate';
+                label.className = 'risk-label risk-moderate';
+                desc.textContent = '🔵 MODERATE RISK: You have some good practices in place. Prioritize the unchecked items.';
+ } else if (unchecked &lt;= 9) {
+                fill.style.background = 'var(--orange)';
+                num.className = 'risk-display risk-high';
+                desc.textContent = '🟠 HIGH RISK: Significant gaps found. Multiple areas need immediate attention to prevent costly delays.';
+                label.className = 'risk-label risk-high';
+            } else {
+                fill.style.background = '#c0392b';
+                num.className = 'risk-display risk-critical';
+                label.className = 'risk-label risk-critical';
+                desc.textContent = '🔴 CRITICAL RISK: Severe gaps in your production management. Immediate action needed to prevent significant delays.';
+            }
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
